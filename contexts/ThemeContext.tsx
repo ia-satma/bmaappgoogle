@@ -1,8 +1,7 @@
 'use client';
 
 import React, { createContext, useState, useEffect, useContext, ReactNode, useCallback } from 'react';
-import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import { type ThemeProviderProps } from 'next-themes/dist/types';
+import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from 'next-themes';
 import { ThemeContextType } from '@/types';
 
 // Extend NextThemesProvider to match our custom ThemeContextType

@@ -48,7 +48,6 @@ const AdminScanner: React.FC = () => {
     const scanner = new Html5QrcodeScanner(
       QR_SCANNER_ID,
       {
-        qrCodeParser: Html5QrcodeScanner.SCAN_TYPE_CAMERA,
         fps: 10,
         qrbox: { width: 250, height: 250 },
         disableFlip: false, // Allows scanning inverted codes
@@ -117,7 +116,7 @@ const AdminScanner: React.FC = () => {
     };
   }, [cameraPermissionGranted, isScanning, startScanner, stopScanner]);
 
-  const getResultClasses = (status: ScanResult['status']) => {
+  const getResultClasses = (status: 'success' | 'duplicate' | 'error' | 'none') => {
     switch (status) {
       case 'success':
         return 'border-green-600 bg-green-100 dark:bg-green-800/30';
@@ -130,7 +129,7 @@ const AdminScanner: React.FC = () => {
     }
   };
 
-  const getResultTitleClasses = (status: ScanResult['status']) => {
+  const getResultTitleClasses = (status: 'success' | 'duplicate' | 'error' | 'none') => {
     switch (status) {
       case 'success':
         return 'text-green-800 dark:text-green-300';
@@ -143,7 +142,7 @@ const AdminScanner: React.FC = () => {
     }
   };
 
-  const getResultIcon = (status: ScanResult['status']) => {
+  const getResultIcon = (status: 'success' | 'duplicate' | 'error' | 'none') => {
     switch (status) {
       case 'success':
         return <CheckCircle className="mr-2 h-6 w-6" />;

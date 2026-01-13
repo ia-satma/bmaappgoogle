@@ -10,12 +10,12 @@ import { inArray } from 'drizzle-orm';
 // Mock data to use if GitHub fetch fails
 const MOCK_USERS: User[] = [
   // Passwords are 'admin', 'attendee'
-  { id: 'user-admin-1', email: 'admin@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'admin', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'user-attendee-1', email: 'attendee@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee', attendeeId: 'attendee-full-1', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'user-attendee-2', email: 'academic@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee', attendeeId: 'attendee-academic-2', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'user-attendee-3', email: 'social@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee', attendeeId: 'attendee-social-3', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'user-attendee-4', email: 'javier.ruiz@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee', attendeeId: 'attendee-full-4', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'user-attendee-5', email: 'laura.fernandez@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee', attendeeId: 'attendee-academic-5', createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-admin-1', email: 'admin@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'admin' as const, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-attendee-1', email: 'attendee@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee' as const, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-attendee-2', email: 'academic@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee' as const, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-attendee-3', email: 'social@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee' as const, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-attendee-4', email: 'javier.ruiz@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee' as const, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'user-attendee-5', email: 'laura.fernandez@example.com', passwordHash: '$2a$10$w4rB.J1A9w5fG.Yq8fV6.e2N0y2N6o1.b.L7c0Z0Z0Z', role: 'attendee' as const, createdAt: new Date(), updatedAt: new Date() },
 ].map(user => ({ ...user, passwordHash: bcrypt.hashSync('attendee', 10) })); // Hash mock passwords
 
 const MOCK_ATTENDEES: Attendee[] = [
@@ -32,9 +32,9 @@ const MOCK_SPEAKERS: Speaker[] = [
   { id: 'speaker-javier-cortes', name: 'Mtro. Javier Cortés', title: 'Especialista en Ética de la IA', bio: 'Investigador en la intersección de la ética, la tecnología y el impacto social del derecho.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/javier-cortes.jpg', socialLinks: { website: 'https://eticai.org' }, createdAt: new Date(), updatedAt: new Date() },
   { id: 'speaker-ana-perez', name: 'Mtra. Ana Pérez', title: 'Experta en Derecho Corporativo y Fintech', bio: 'Asesora legal de startups en el ecosistema Fintech y BlockChain, con foco en regulación y fusiones.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/ana-perez.jpg', socialLinks: { linkedin: 'https://linkedin.com/in/anaperez' }, createdAt: new Date(), updatedAt: new Date() },
   { id: 'speaker-luis-mendoza', name: 'Dr. Luis Mendoza', title: 'Juez Federal Especializado en Delitos Cibernéticos', bio: 'Larga trayectoria en la judicatura, pionero en la aplicación de la ley en el entorno digital.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/luis-mendoza.jpg', socialLinks: { website: 'https://pjef.gob.mx' }, createdAt: new Date(), updatedAt: new Date() },
-  { id: 'speaker-bma-presidente', name: 'Presidente BMA', title: 'Presidente Barra Mexicana de Abogados', bio: 'Líder visionario de la comunidad legal mexicana y anfitrión del congreso.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/bma-presidente.jpg', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'speaker-comite', name: 'Comité Organizador', title: 'Miembros del Comité', bio: 'Equipo dedicado a la planificación y ejecución impecable del congreso.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/comite.jpg', createdAt: new Date(), updatedAt: new Date() },
-  { id: 'speaker-direccion', name: 'Dirección del Evento', title: 'Equipo de Dirección', bio: 'Responsables de la logística general y la experiencia integral de los asistentes.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/direccion.jpg', createdAt: new Date(), updatedAt: new Date() },
+  { id: 'speaker-bma-presidente', name: 'Presidente BMA', title: 'Presidente Barra Mexicana de Abogados', bio: 'Líder visionario de la comunidad legal mexicana y anfitrión del congreso.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/bma-presidente.jpg', socialLinks: null, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'speaker-comite', name: 'Comité Organizador', title: 'Miembros del Comité', bio: 'Equipo dedicado a la planificación y ejecución impecable del congreso.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/comite.jpg', socialLinks: null, createdAt: new Date(), updatedAt: new Date() },
+  { id: 'speaker-direccion', name: 'Dirección del Evento', title: 'Equipo de Dirección', bio: 'Responsables de la logística general y la experiencia integral de los asistentes.', photoUrl: 'https://raw.githubusercontent.com/ia-satma/pagina-congresobma/main/images/speakers/direccion.jpg', socialLinks: null, createdAt: new Date(), updatedAt: new Date() },
 ];
 
 const MOCK_SPONSORS: Sponsor[] = [
@@ -270,11 +270,8 @@ async function seed() {
 
 
   // --- Attendee Favorite Sessions (initial favorites for mock attendee) ---
-  const initialFavoriteSessions = MOCK_ATTENDEES[0].favoriteSessionIds?.map(sessionId => ({
-    attendeeId: MOCK_ATTENDEES[0].id,
-    sessionId: sessionId,
-    favoritedAt: new Date(),
-  }));
+  // Note: MOCK_ATTENDEES doesn't have favoriteSessionIds field, so we'll create empty array
+  const initialFavoriteSessions: Array<{ attendeeId: string; sessionId: string; favoritedAt: Date; }> = [];
 
   if (initialFavoriteSessions && initialFavoriteSessions.length > 0) {
     // Check if sessions exist before inserting favorites
