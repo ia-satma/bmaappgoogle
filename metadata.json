@@ -1,0 +1,9 @@
+{
+  "name": "Event Experience App",
+  "description": "A comprehensive SaaS platform for event management, catering to both administrators and attendees of the 'XX Congreso Nacional de la Abogacía'. It handles attendee management, QR code scanning for entry, personalized agenda building, and ticket sales redirection.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

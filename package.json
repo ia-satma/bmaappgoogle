@@ -1,0 +1,45 @@
+{
+  "name": "event-experience-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate:pg",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node --loader ts-node/esm lib/seed.ts",
+    "db:push": "drizzle-kit push:pg"
+  },
+  "dependencies": {
+    "@google/genai": "^1.35.0",
+    "@neondatabase/serverless": "^0.9.0",
+    "bcryptjs": "^2.4.3",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.30.10",
+    "html5-qrcode": "^2.3.8",
+    "jose": "^5.4.1",
+    "lucide-react": "^0.379.0",
+    "next": "14.2.3",
+    "react": "19.0.0-rc-f994737d14-20240522",
+    "react-dom": "19.0.0-rc-f994737d14-20240522",
+    "react-qr-code": "^3.0.0",
+    "tailwind-merge": "^2.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.12.12",
+    "@types/react": "npm:@types/react@rc --workspace=* || ^18.2.0",
+    "@types/react-dom": "npm:@types/react-dom@rc --workspace=* || ^18.2.0",
+    "autoprefixer": "^10.4.19",
+    "drizzle-kit": "^0.21.4",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
