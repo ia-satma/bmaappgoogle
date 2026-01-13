@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { attendeesTable, usersTable } from '@/lib/schema';
+import { attendeesTable, usersTable, attendeeFavoriteSessionsTable } from '@/lib/schema';
 import { verifyAuth } from '@/lib/auth';
 import { attendeeSchema } from '@/types';
 import { z } from 'zod';
@@ -14,6 +14,36 @@ export async function GET(request: NextRequest) {
 
   try {
     const { payload } = await verifyAuth(token);
+    const { searchParams } = new URL(request.url);
+    const userId = searchParams.get('userId');
+
+    // If querying by userId (for current attendee profile)
+    if (userId) {
+      // Allow attendees to query their own data
+      if (payload.role !== 'admin' && payload.userId !== userId) {
+        return NextResponse.json({ message: 'Forbidden' }, { status: 403 });
+      }
+
+      const attendee = await db.query.attendeesTable.findFirst({
+        where: eq(attendeesTable.userId, userId),
+      });
+
+      if (!attendee) {
+        return NextResponse.json({ message: 'Attendee not found' }, { status: 404 });
+      }
+
+      // Get favorite session IDs
+      const favorites = await db
+        .select({ sessionId: attendeeFavoriteSessionsTable.sessionId })
+        .from(attendeeFavoriteSessionsTable)
+        .where(eq(attendeeFavoriteSessionsTable.attendeeId, attendee.id));
+
+      const favoriteSessionIds = favorites.map(f => f.sessionId);
+
+      return NextResponse.json([{ ...attendee, favoriteSessionIds }], { status: 200 });
+    }
+
+    // Admin-only: Get all attendees
     if ((payload as any).role !== 'admin') {
       return NextResponse.json({ message: 'Forbidden' }, { status: 403 });
     }

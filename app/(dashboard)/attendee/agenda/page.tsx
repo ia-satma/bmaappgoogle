@@ -34,9 +34,10 @@ const AttendeeAgenda: React.FC = () => {
         
         if (fetchedAttendee) {
           // Manually enrich sessions with favorite status for client-side display
+          const favoriteIds = (fetchedAttendee as any).favoriteSessionIds || [];
           const sessionsWithFavorites = fetchedSessions.map(session => ({
             ...session,
-            isFavorited: fetchedAttendee.favoriteSessionIds.includes(session.id)
+            isFavorited: favoriteIds.includes(session.id)
           }));
           setAttendee(fetchedAttendee);
           setAllSessions(sessionsWithFavorites);

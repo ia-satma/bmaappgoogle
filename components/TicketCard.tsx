@@ -15,7 +15,7 @@ const TicketCard: React.FC<TicketCardProps> = ({ ticket }) => {
         <CardTitle>{ticket.name}</CardTitle>
         <CardDescription>{ticket.description}</CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow"></CardContent>
+      <CardContent className="flex-grow"><div /></CardContent>
       <CardFooter>
         <a href={ticket.externalLink} target="_blank" rel="noopener noreferrer" className="w-full">
           <Button className="w-full">

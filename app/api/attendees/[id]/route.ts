@@ -76,4 +76,27 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
   const { id } = params;
   const token = request.cookies.get('token')?.value;
   if (!token) {
-    return NextResponse.json({ message: 'Unauthorized' }, { status: 4
+    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const { payload } = await verifyAuth(token);
+    if ((payload as any).role !== 'admin') {
+      return NextResponse.json({ message: 'Forbidden' }, { status: 403 });
+    }
+
+    const deletedAttendees = await db.delete(attendeesTable)
+      .where(eq(attendeesTable.id, id))
+      .returning()
+      .execute();
+
+    if (deletedAttendees.length === 0) {
+      return NextResponse.json({ message: 'Attendee not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ message: 'Attendee deleted successfully' }, { status: 200 });
+  } catch (error) {
+    console.error(`Error deleting attendee ${id}:`, error);
+    return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
+  }
+}

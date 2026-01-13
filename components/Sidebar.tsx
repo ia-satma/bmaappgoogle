@@ -42,7 +42,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isAdmin = false }) => {
               <Link
                 href={item.path}
                 className={`flex items-center p-2 rounded-md text-sm font-medium transition-colors hover:bg-primary-brand hover:text-white ${
-                  pathname.startsWith(item.path) ? 'bg-primary-brand text-white' : 'text-gray-700 dark:text-gray-300'
+                  pathname?.startsWith(item.path) ? 'bg-primary-brand text-white' : 'text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <item.icon size={18} className="mr-3" />

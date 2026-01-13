@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { sessionsTable, speakersTable } from '@/lib/schema';
+import { sessionsTable, speakersTable, attendeesTable, attendeeFavoriteSessionsTable } from '@/lib/schema';
 import { verifyAuth } from '@/lib/auth';
-import { InferSelectModel } from 'drizzle-orm';
-import { getAttendeeByUserId } from '@/services/dataService'; // To get favorite sessions for current user if applicable
+import { eq } from 'drizzle-orm';
 
 export async function GET(request: NextRequest) {
   const token = request.cookies.get('token')?.value;
@@ -23,9 +22,19 @@ export async function GET(request: NextRequest) {
 
     let attendeeFavoriteSessionIds: string[] = [];
     if (payload.role === 'attendee') {
-      const attendee = await getAttendeeByUserId(userId);
+      // Get attendee by userId
+      const attendee = await db.query.attendeesTable.findFirst({
+        where: eq(attendeesTable.userId, userId),
+      });
+
       if (attendee) {
-        attendeeFavoriteSessionIds = attendee.favoriteSessionIds || [];
+        // Get favorite session IDs
+        const favorites = await db
+          .select({ sessionId: attendeeFavoriteSessionsTable.sessionId })
+          .from(attendeeFavoriteSessionsTable)
+          .where(eq(attendeeFavoriteSessionsTable.attendeeId, attendee.id));
+
+        attendeeFavoriteSessionIds = favorites.map(f => f.sessionId);
       }
     }
 

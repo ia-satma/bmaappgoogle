@@ -50,7 +50,7 @@ const AdminImageGenerator: React.FC = () => {
       if (!ai) {
         setError('API Key no configurada o AI Studio no disponible.');
         setLoading(false);
-        if (typeof window !== 'undefined' && window.aistudio?.openSelectKey) {
+        if (typeof window !== 'undefined' && window.aistudio) {
           setShowApiKeyModal(true); // Show modal if getGeminiClient failed due to key
         }
         return;
@@ -79,7 +79,7 @@ const AdminImageGenerator: React.FC = () => {
     } catch (err: any) {
       console.error('Error generating image:', err);
       // Check for specific error message from the API key selection
-      if (err.message && err.message.includes("Requested entity was not found.") && typeof window !== 'undefined' && window.aistudio?.openSelectKey) {
+      if (err.message && err.message.includes("Requested entity was not found.") && typeof window !== 'undefined' && window.aistudio) {
         setError("Error de clave API. Por favor, asegúrate de haber seleccionado una clave de un proyecto de GCP facturable.");
         setShowApiKeyModal(true);
       } else {

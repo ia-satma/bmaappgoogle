@@ -39,7 +39,7 @@ const AttendeeVoiceAssistant: React.FC = () => {
 
   const handleLiveMessage = useCallback(async (message: LiveServerMessage) => {
     // Process audio output from the model
-    const base64EncodedAudioString = message.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+    const base64EncodedAudioString = message.serverContent?.modelTurn?.parts?.[0]?.inlineData?.data;
     if (base64EncodedAudioString && outputAudioContext) {
       nextStartTime = Math.max(nextStartTime, outputAudioContext.currentTime);
       try {
@@ -67,10 +67,10 @@ const AttendeeVoiceAssistant: React.FC = () => {
 
     // Process transcriptions
     if (message.serverContent?.outputTranscription) {
-      setCurrentOutputTranscription((prev) => prev + message.serverContent.outputTranscription.text);
+      setCurrentOutputTranscription((prev) => prev + (message.serverContent?.outputTranscription?.text || ''));
     }
     if (message.serverContent?.inputTranscription) {
-      setCurrentInputTranscription((prev) => prev + message.serverContent.inputTranscription.text);
+      setCurrentInputTranscription((prev) => prev + (message.serverContent?.inputTranscription?.text || ''));
     }
     if (message.serverContent?.turnComplete) {
       setConversationHistory((prev) => [
